@@ -129,7 +129,6 @@ def _build_food_shapes(
     fx, fy = cfg.cell_center(game.food)
     shapes: list[Drawable] = [
         MidpointCircle(int(round(fx)), int(round(fy)), cfg.cell_size // 3, LCD_DARK, fill=True),
-        MidpointCircle(int(round(fx - 2)), int(round(fy - 2)), 2, LCD_BG, fill=True),
     ]
 
     if game.bonus_food is not None:
