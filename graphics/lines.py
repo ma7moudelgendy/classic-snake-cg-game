@@ -49,16 +49,26 @@ def draw_line_bresenham(
     dy = abs(y1 - y0)
     sx = 1 if x0 < x1 else -1
     sy = 1 if y0 < y1 else -1
-    err = dx - dy
 
-    while True:
-        plot_pixel(surface, x0, y0, color)
-        if x0 == x1 and y0 == y1:
-            break
-        e2 = 2 * err
-        if e2 > -dy:
-            err -= dy
-            x0 += sx
-        if e2 < dx:
-            err += dx
-            y0 += sy
+    x, y = x0, y0
+
+    if dx >= dy:
+        p = 2 * dy - dx
+        for _ in range(dx + 1):
+            plot_pixel(surface, x, y, color)
+            x += sx
+            if p < 0:
+                p += 2 * dy
+            else:
+                y += sy
+                p += 2 * dy - 2 * dx
+    else:
+        p = 2 * dx - dy
+        for _ in range(dy + 1):
+            plot_pixel(surface, x, y, color)
+            y += sy
+            if p < 0:
+                p += 2 * dx
+            else:
+                x += sx
+                p += 2 * dx - 2 * dy
